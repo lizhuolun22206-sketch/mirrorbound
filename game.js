@@ -1293,14 +1293,14 @@ if (typeof document !== 'undefined') {
 
   const travelerSprites = [
     { image: new Image(), source: 'jade-traveler.png', foot: .78 },
-    { image: new Image(), source: 'amber-traveler.png', foot: .58 },
+    { image: new Image(), source: 'amber-porter.png', foot: 0.553, height: 42 },
   ];
   for (const sprite of travelerSprites) sprite.image.src = sprite.source;
 
   function drawTraveler(ctx, amber, swing) {
     const sprite = travelerSprites[Number(amber)];
     if (sprite.image.naturalWidth) {
-      const height = 48;
+      const height = sprite.height ?? 48;
       const width = height * sprite.image.naturalWidth / sprite.image.naturalHeight;
       ctx.save();
       ctx.rotate(swing * .012);
