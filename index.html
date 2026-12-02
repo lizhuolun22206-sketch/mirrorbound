@@ -373,25 +373,27 @@ dialog::backdrop{background:#081419c9}
 @media(prefers-reduced-motion:reduce){.atlas-preview img{transition:none}}
 
 </style>
+<link rel="stylesheet" href="interface.css">
 <main>
 <h1 id="game-brand"><span class="title-art">Mirrorbound</span></h1>
 <section id="welcome" class="menu-panel" aria-labelledby="welcome-title">
   <img class="welcome-art" src="moonlit-travelers.png" alt="Two cloaked travelers walking on the mountain road under the moon">
   <div class="moon-drift" aria-hidden="true"></div>
   <div class="welcome-content">
-    <h2 id="welcome-title"><span class="title-art">Mirrorbound</span></h2>
+    <h1 id="welcome-title"><span class="title-art">Mirrorbound</span></h1>
+    <p class="welcome-intro">Guide two travelers to the same door with one set of controls.</p>
   <form id="profile-form">
 
     <label for="nickname">Player nickname</label>
     <div id="nickname-field"><div class="nickname-row">
-      <input id="nickname" name="nickname" type="text" maxlength="24" required autocomplete="off" aria-controls="saved-players" aria-expanded="false" placeholder="Enter nickname">
-      <button id="nickname-roll" type="button" aria-label="Randomly generate nicknames" title="Generate Moon Night Nickname">
-        <span aria-hidden="true">☾</span>
+      <input id="nickname" name="nickname" type="text" maxlength="24" required autocomplete="off" aria-controls="saved-players" aria-expanded="false" placeholder="Choose a name">
+      <button id="nickname-roll" type="button" aria-label="Suggest a nickname" title="Suggest a nickname">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/><path d="M17 4v5m-2.5-2.5h5"/></svg>
       </button>
     </div>
-      <div id="saved-players" role="group" aria-label="Already archived" hidden></div>
+      <div id="saved-players" role="group" aria-label="Saved players" hidden></div>
     </div>
-    <button type="submit">Enter the game</button>
+    <button type="submit">Choose a level</button>
     <button id="welcome-settings" type="button">Settings</button>
     <p id="home-music-status" role="status" hidden></p>
   </form>
@@ -399,47 +401,50 @@ dialog::backdrop{background:#081419c9}
 </section>
 <section id="level-menu" class="menu-panel" hidden aria-labelledby="menu-title">
   <header class="atlas-header">
-    <div><h2 id="menu-title" tabindex="-1">Select a level</h2><p id="player-greeting"></p></div>
+    <div><h2 id="menu-title" tabindex="-1">Level map</h2><p id="player-greeting"></p></div>
     <p id="player-progress"></p>
   </header>
   <div class="atlas-layout">
-    <nav id="level-grid" class="level-grid" aria-label="Level directory"><span class="level-coming">More to come</span></nav>
+    <nav id="level-grid" class="level-grid" aria-label="Level chapters"></nav>
     <div class="atlas-preview"><img id="atlas-art" src="play-landscape.jpg" alt=""><h3 id="atlas-name"></h3></div>
   </div>
   <div class="menu-navigation">
-    <button id="back-home" type="button">Return to homepage</button>
+    <button id="back-home" type="button">Switch player</button>
     <button id="menu-settings" type="button">Settings</button>
   </div>
 </section>
 <section id="game-screen" hidden>
   <div class="game-navigation">
+    <h2 id="stage-title">Twin Reflections</h2>
 <details class="controls" aria-labelledby="controls-title">
   <summary id="controls-title">Controls</summary>
+  <div class="controls-body">
   <ul>
-    <li><kbd>←</kbd><kbd>→</kbd> move</li>
-    <li id="solid-jump-control" hidden><kbd>↑</kbd><kbd>W</kbd><kbd>space</kbd> solid line character jump</li>
-    <li id="echo-jump-control" hidden><kbd>↓</kbd><kbd>S</kbd> Dashed character jump (Y axis)</li>
-    <li id="axis-control" hidden><kbd>X</kbd> Switch body method</li>
-    <li><kbd>R</kbd> restart</li>
-    <li id="passage-controls" hidden><kbd>E</kbd> Enter the secret passage</li>
-    <li id="park-controls" hidden><kbd>J</kbd> Press and hold to make Qing Yi stop</li>
-    <li id="park-echo-controls" hidden><kbd>K</kbd> Press and hold to let Jinyi stop</li>
+    <li><kbd>←</kbd><kbd>→</kbd> Move</li>
+    <li id="solid-jump-control" hidden><kbd>↑</kbd><kbd>W</kbd><kbd>Space</kbd> Jade jumps</li>
+    <li id="echo-jump-control" hidden><kbd>↓</kbd><kbd>S</kbd> Amber jumps</li>
+    <li id="axis-control" hidden><kbd>X</kbd> Switch step</li>
+    <li><kbd>R</kbd> Restart</li>
+    <li id="passage-controls" hidden><kbd>E</kbd> Enter passage</li>
+    <li id="park-controls" hidden><kbd>J</kbd> Hold Jade in place</li>
+    <li id="park-echo-controls" hidden><kbd>K</kbd> Hold Amber in place</li>
   </ul>
-  <ul id="level-plate-guide" class="plate-guide" aria-label="Pedal rules for this level" hidden></ul>
-</details>
-    <button id="game-home" type="button"><span class="button-icon" aria-hidden="true">⌂</span>Return to homepage</button>
+  <ul id="level-plate-guide" class="plate-guide" aria-label="Pressure plates in this level" hidden></ul>
   </div>
-<section id="playfield"><img id="play-landscape" src="play-landscape.jpg" alt="" hidden><canvas id="field" tabindex="-1" width="800" height="320" aria-label="Asynchronous and simultaneous return to the game area"></canvas>
+</details>
+    <button id="game-home" type="button">Level map</button>
+  </div>
+<section id="playfield" aria-labelledby="stage-title"><img id="play-landscape" src="play-landscape.jpg" alt="" hidden><canvas id="field" tabindex="-1" width="800" height="320" aria-label="Mirrorbound game board" aria-describedby="status"></canvas>
 <p id="status" aria-live="polite"></p></section>
-<div class="touch-controls" role="group" aria-label="Touch screen operation">
-  <div><button type="button" data-key="ArrowLeft" aria-label="left">←</button><button type="button" data-key="ArrowRight" aria-label="To the right">→</button></div>
-  <div>
-    <button type="button" data-key="ArrowUp" data-control="solid-jump-control" hidden>Tsing Yi dance</button>
-    <button type="button" data-key="ArrowDown" data-control="echo-jump-control" hidden>golden jump</button>
-    <button type="button" data-key="KeyX" data-control="axis-control" hidden>Change steps</button>
-    <button type="button" data-key="KeyE" data-control="passage-controls" hidden>secret passage</button>
-    <button type="button" data-key="KeyJ" data-control="park-controls" hidden>Leave Tsing Yi</button>
-    <button type="button" data-key="KeyK" data-control="park-echo-controls" hidden>Leave gold clothes</button>
+<div class="touch-controls" role="group" aria-label="Touch controls">
+  <div class="touch-direction"><button type="button" data-key="ArrowLeft" aria-label="Move left">←</button><button type="button" data-key="ArrowRight" aria-label="Move right">→</button></div>
+  <div class="touch-actions">
+    <button type="button" data-key="ArrowUp" data-control="solid-jump-control" data-traveler="jade" hidden>Jump Jade</button>
+    <button type="button" data-key="ArrowDown" data-control="echo-jump-control" data-traveler="amber" hidden>Jump Amber</button>
+    <button type="button" data-key="KeyX" data-control="axis-control" hidden>Switch step</button>
+    <button type="button" data-key="KeyE" data-control="passage-controls" hidden>Enter passage</button>
+    <button type="button" data-key="KeyJ" data-control="park-controls" data-traveler="jade" hidden>Hold Jade</button>
+    <button type="button" data-key="KeyK" data-control="park-echo-controls" data-traveler="amber" hidden>Hold Amber</button>
   </div>
 </div>
 <section id="result" hidden aria-labelledby="result-title">
@@ -453,11 +458,10 @@ dialog::backdrop{background:#081419c9}
 </section>
 <div class="toolbar">
   <details id="level-picker">
-    <summary><span>Switch levels</span><strong id="current-level">Level 1</strong></summary>
-    <div id="level-options" role="group" aria-label="Select a level"><span class="level-coming">More to come</span></div>
+    <summary><span>Jump to level</span></summary>
+    <div id="level-options" role="group" aria-label="Select a level"></div>
   </details>
-  <button id="next" type="button" disabled><span class="button-icon" aria-hidden="true">▸</span>Next level</button>
-  <div class="toolbar-actions" role="group" aria-label="Level operation">
+  <div class="toolbar-actions" role="group" aria-label="Level actions">
     <button id="restart" type="button"><span class="button-icon" aria-hidden="true">↻</span>Restart</button>
     <button id="axis" type="button" hidden>Switch movement</button>
   </div>
@@ -465,34 +469,35 @@ dialog::backdrop{background:#081419c9}
     <button id="hint-button" type="button"><span class="button-icon" aria-hidden="true">✧</span>Hint</button>
     <button id="game-settings" type="button"><span class="button-icon" aria-hidden="true">⚙</span>Settings</button>
   </div>
+  <button id="next" type="button" disabled><span class="button-icon" aria-hidden="true">▸</span>Next level</button>
 </div>
 </section>
 <dialog id="settings" aria-labelledby="settings-title">
   <div class="menu-panel">
     <h2 id="settings-title">Settings</h2>
     <div class="audio-setting">
-      <label class="audio-switch"><input id="music-enabled" type="checkbox" checked> background music</label>
+      <label class="audio-switch"><input id="music-enabled" type="checkbox" checked> Background music</label>
       <div class="audio-slider">
         <input id="music-volume" aria-label="background music volume" type="range" min="0" max="100" value="32">
         <output id="volume-value" for="music-volume">32%</output>
       </div>
     </div>
     <div class="audio-setting">
-      <label class="audio-switch"><input id="sound-enabled" type="checkbox" checked> Mechanism and clearance sound effects</label>
+      <label class="audio-switch"><input id="sound-enabled" type="checkbox" checked> Sound effects</label>
       <div class="audio-slider">
-        <input id="sound-volume" aria-label="Mechanism and clearance sound effect volume" type="range" min="0" max="100" value="80">
+        <input id="sound-volume" aria-label="Sound effect volume" type="range" min="0" max="100" value="80">
         <output id="sound-volume-value" for="sound-volume">80%</output>
       </div>
-      <button id="sound-preview" type="button">Listen to sound effects</button>
+      <button id="sound-preview" type="button">Preview sound effects</button>
     </div>
     <p id="music-status" aria-live="polite"></p>
-    <form method="dialog"><button>Finish</button></form>
+    <form method="dialog"><button>Done</button></form>
   </div>
 </dialog>
 <dialog id="hint-dialog" aria-labelledby="hint-title" aria-describedby="hint-description">
   <div class="menu-panel">
     <h2 id="hint-title">Hint</h2>
-    <p id="hint-description"></p><ul id="intro-plate-guide" class="plate-guide" aria-label="Pedal rules for this level" hidden></ul>
+    <p id="hint-description"></p><ul id="intro-plate-guide" class="plate-guide" aria-label="Pressure plates in this level" hidden></ul>
     <div id="hint-scene" class="hint-scene" aria-hidden="true">
       <div id="hint-demo-fixtures"></div><span id="hint-marker" class="hint-marker"></span>
       <span id="hint-solid" class="hint-actor"></span>
@@ -500,18 +505,18 @@ dialog::backdrop{background:#081419c9}
     </div>
     <p id="hint-keys"></p>
     <section id="hint-map-section" aria-labelledby="hint-map-title" hidden>
-      <h3 id="hint-map-title">Customs clearance demonstration</h3>
-      <canvas id="hint-replay" width="800" height="320" aria-label="Video of completing this level"></canvas><p id="hint-replay-caption"></p><ol id="hint-solution"></ol>
+      <h3 id="hint-map-title">Solution replay</h3>
+      <canvas id="hint-replay" width="800" height="320" aria-label="Replay of the level solution"></canvas><p id="hint-replay-caption"></p><ol id="hint-solution"></ol>
     </section>
-    <form method="dialog"><button id="hint-close">continue game</button><button id="hint-rewatch" type="button" hidden>Rewatch the organization introduction</button></form>
+    <form method="dialog"><button id="hint-close">Continue playing</button><button id="hint-rewatch" type="button" hidden>Review the mechanic</button></form>
   </div>
 </dialog>
 <dialog id="seal-dialog" aria-labelledby="seal-title">
   <div class="menu-panel">
-    <h2 id="seal-title">Exit Stonehenge</h2>
-    <p>Pressing a cell will flip it and the adjacent cells up, down, left, and right. Extinguish all stone seals before running out of steps.</p>
+    <h2 id="seal-title">The Exit Seal</h2>
+    <p>Select a tile to flip it and its neighbors above, below, and on either side. Turn off every seal before you run out of moves.</p>
     <p id="seal-status" aria-live="polite"></p>
-    <div id="seal-board" role="group" aria-label="Export stone array chessboard"></div>
+    <div id="seal-board" role="group" aria-label="Exit seal tiles"></div>
     <p id="seal-hint-text" role="status"></p><button id="seal-hint" type="button">Hint</button>
     <button id="seal-reset" type="button">Reset stone puzzle</button>
     <button id="seal-return" type="button">Replay this level</button>

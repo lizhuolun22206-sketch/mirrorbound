@@ -18,14 +18,14 @@ const levels = [
     plates: { 'gate front pedal': [235, 252], 'dorsal pedal': [202, 222] },
     gates: [[285, 307, 'Shizha', null, 0]], latchedGates: ['Shizha'], gateRequired: 'Shizha',
     rules: { 'Shizha': [['gate front pedal', 'dorsal pedal']] },
-    hint: 'The stone gate only blocks Tsing Yi. Look at the change in the distance between the two: both pedals are on the left side of the gate. You can change steps only after the stone gate is opened, and the exit is on the high platform.' },
+    hint: 'The stone gate only blocks Jade. Look at the change in the distance between the two: both pedals are on the left side of the gate. You can change steps only after the stone gate is opened, and the exit is on the high platform.' },
   { name: 'The Sinking Bridge', illustration: 1, start: [80, 155], exit: [665, 708, floor], axis: 'Y', canPark: true,
     layers: [[260, 358, 220]], retractable: { plate: 'bridge pedal', role: 1, armedBy: 'drop gate' },
     plates: { 'bridge deck insurance': [315, 342, 220], 'pedal under bridge': [315, 342], 'bridge pedal': [385, 413] },
     gates: [[469, 489, 'drop gate']], latchedGates: ['drop gate'],
     interlocks: { 'drop gate': { plate: 'bridge deck insurance', role: 0 } },
     rules: { 'drop gate': [['pedal under bridge', 'bridge pedal']] },
-    hint: 'The two pedals are in the same position but at different heights. The insurance on the bridge deck must be released first, and only after the bridge is closed, there is a chance to send Tsing Yi directly below.' },
+    hint: 'The two pedals are in the same position but at different heights. The insurance on the bridge deck must be released first, and only after the bridge is closed, there is a chance to send Jade directly below.' },
   { name: 'One Bridge, Two Paths', illustration: 0, start: [92, 166], exit: [721, 751, floor], axis: 'Y', canPark: true,
     layers: [[301, 487, 220]],
     plates: { 'Bridge deck pedal': [398, 428, 220], 'bridge bottom pedal': [439, 471], 'exit pedal': [628, 656], 'Heli pedal': [474, 493] },
@@ -43,7 +43,7 @@ const levels = [
     rules: { 'back slope gate': [['Backhill pedal', null], [null, 'relay pedal']],
       'gate': [['Backhill pedal', 'track pedal'], [null, 'relay pedal']],
       'Yuanpo Gate': [['Far slope pedal', null]] },
-    hint: 'The backhill pedal is behind the starting point. Jin Yi couldn\'t walk away hastily when he reached the two pedals. He thought about how to keep the two pedals in good condition. The relay pedal first covers the thorn groove in front of the dark passage, and then the far slope pedal takes over. When both pieces are released at the same time, the thorn groove will be exposed again.' },
+    hint: 'The backhill pedal is behind the starting point. Amber couldn\'t walk away hastily when he reached the two pedals. He thought about how to keep the two pedals in good condition. The relay pedal first covers the thorn groove in front of the dark passage, and then the far slope pedal takes over. When both pieces are released at the same time, the thorn groove will be exposed again.' },
   { name: 'Under the Stars', illustration: 4, start: [88, 160], exit: [745, 777, floor], axis: 'Y', canPark: true,
     layers: [[277, 481, 220], [523, 690, 220]],
     plates: { 'front axle pedal': [360, 391, 220], 'pedal under bridge': [414, 444],
@@ -345,19 +345,19 @@ if (typeof document !== 'undefined') {
   const settings = document.querySelector('#settings');
   const hintDialog = document.querySelector('#hint-dialog');
   const solutionSteps = [
-    ['Press and hold → to move Qing Yi to the right and Jin Yi to the left.', 'Have both people walk into the middle exit at the same time.'],
-    ['Hold → and let Jinyi press the pedal from the right.', 'When the pedal is depressed, continue to the right through the stone gate and meet at the exit.'],
-    ['Go right to the left side of the high platform, leaving a short distance for jumping.', 'Press ↑ and ↓ at the same time. After the two people get on stage, continue to the right and walk to the exit.'],
-    ['Press and hold → to make the two people move towards each other.', 'When the two are close, press X to change to step in step, and walk to the right together.'],
-    ['Press and hold → to pass the first outer gate and the bridge gate in sequence.', 'Press X after the bridge gate and before the second outer gate. Keeping to the right, let Qing Yi step on the inside pedal and Jin Yi step on the outside pedal.', 'After passing through the second outer gate, press X again to change back to mirror step, and continue to the right to the exit.'],
-    ['Press → to make Tsing Yi hit the stone gate. After Qing Yi stops, continue to press → to let Jin Yi walk over the back and side pedals.', 'Press ←, Qing Yi moves back to the left to the front pedal, and Jin Yi moves back to the back pedal from the left. The stone gate opens only when both plates are pressed down at the same time.', 'Let the two people move closer together under Mirror Step, and then press X to change to Uni Step. When you reach the left side of the high platform, press ↑ and ↓ at the same time, and they will jump up together.'],
-    ['Hold down K to keep Jin Yi in place, Qing Yi walks to the left side of the bridge, press ↑ to jump onto the bridge safety pedal.', 'Press and hold J to keep Tsing Yi on the safety pedal and let Jin Yi walk from under the bridge to the closing pedal.', 'After the bridge deck is retracted, Tsing Yi will fall onto the pedals directly below. Keep the two of you still, wait for the landing gate to lock and open, and then go to the exit together.'],
-    ['Qing Yi jumped on the bridge deck pedal, and Jin Yi stepped on the bridge bottom pedal from under the bridge. When both blocks are pressed down at the same time, the bridge gate opens and remains open. Qingyi continued to press the bridge deck pedal so that the cover would block the thorn groove.', 'Qingyi stayed on the bridge, while Jinyi crossed the stone gate and stepped on the farthest exit pedal. This will disarm the combined force gate and leave the stone gate in the open position.', 'Qing Yi walked off the bridge to the right, landed on the ground and turned back to the left. Jin Yi also turned back, and the two of them came to the same pedal on the right side of the bridge.', 'After the combined force gate is locked and opened, the two of them go to the right for the exit together.'],
-    ['Holding down K, Tsing Yi steps on the backhill pedal to the left. Holding down J, Jin Yi steps on the pinch pedal to the right, then walks to the relay pedal and stops.', 'Holding down K, Qing Yi walks to the entrance of the secret passage, stands firm and presses E.', 'Let Qingyi step on the far slope pedal, take over the cover and open the far slope gate. Qing Yi continued to stop and let Jin Yi pass safely. Finally, both of them go to the right exit.'],
-    ['Holding K, Qingyi jumps onto the front axle pedal of the first bridge. Hold down J, Jin Yi walks from below to the pedal under the bridge, and opens the front gate.', 'Let Jinyi pass the gate, and then press ↓ to jump to the second bridge between the two bridges. Go to the entrance of the secret passage and press E to go behind the gate.', 'Let the gold clothing remain on the exit pedal and cover the thorn groove under the bridge. Holding K, Qingyi walks along the ground to the downhill pedal, opens and closes the gate.', 'The two of them walked to the exit separately.'],
-    ['Qing Yi stepped on the echo board to the left, and then left the pedal.','Jinyi steps on the stone steps and press X to change steps.','Qing Yi turned back and stepped on the echo board again, and then the two passed through the knock gate.'],
-    ['Let Jin Yi step on the bridge floor from under the bridge.','Qing Yi jumped onto the cloud steps, and after landing firmly, pressed X to change steps, and then retreated from the left end of the bridge.','Jin Yi walked back and stepped on the return board, and then asked Qing Yi to jump on the cloud step board for the second time.','After the gate opens, the two go right to the exit.'],
-    ['Step on the opposite stone slab and the inclined stone slab respectively, and press X to change to step in step. Let Jinyi jump to the bridge, go from the secret passage to the back of the gate and step on the back plate of the gate.','Tsing Yi steps on the turnback board in front of the gate.','Jin Yi reached the valley floor first, then turned back and stepped on the rear gate again.','Qing Yi passed through the echo gate, and the two of them met at the valley floor to press the return gate, and then went to the exit together.'],
+    ['Hold →. Jade walks right while Amber walks left.', 'Keep holding until both travelers reach the center door.'],
+    ['Hold → until Amber reaches the pressure plate.', 'Keep moving while the gate is raised. Both travelers can then reach the door.'],
+    ['Move right until both travelers are within jumping distance of the ledge.', 'Press ↑ and ↓ together, then walk right to the exit.'],
+    ['Hold → until the travelers are close to each other.', 'Press X to switch to Together Step. Walk right to the exit.'],
+    ['Hold → through the first outer gate and the bridge gate.', 'Before the second outer gate, press X. Move right until Jade is on the inside plate and Amber is on the outside plate.', 'Pass the gate, switch back to Mirror Step, and move right to the exit.'],
+    ['Hold → until Jade stops at the gate and Amber has passed both plates.', 'Move left. Line up Jade on the front plate and Amber on the rear plate to open the gate.', 'Bring the travelers together, switch steps, and jump both onto the ledge.'],
+    ['Hold K to keep Amber still, then jump Jade onto the bridge safety plate.', 'Hold J to keep Jade on the plate while Amber walks under the bridge to the retracting plate.', 'Jade drops to the plate below. Wait for the gate to latch open, then move both travelers to the exit.'],
+    ['Put Jade on the deck plate and Amber on the plate under the bridge. Keep Jade on the deck plate to cover the thorns.', 'Walk Amber through the stone gate to the far exit plate. This releases the far gate interlock and keeps the stone gate open.', 'Walk Jade off the bridge to the right, then turn both travelers back to the shared plate.', 'Once the far gate latches open, move both travelers to the exit.'],
+    ['Hold K and move Jade left onto the backhill plate. Hold J and move Amber right across the track plate to the relay plate.', 'Hold K and bring Jade to the passage entrance. Press E to enter.', 'Put Jade on the far slope plate to take over the cover and open the gate. Keep Jade in place while Amber crosses, then reach the exit.'],
+    ['Hold K and jump Jade onto the first bridge plate. Hold J while Amber walks onto the plate below.', 'Walk Amber through the front gate, jump to the second bridge, and enter the passage with E.', 'Keep Amber on the exit plate to cover the thorns. Walk Jade to the downhill plate to open the rear gate.', 'Move both travelers to the exit.'],
+    ['Step on the Echo plate with Jade, then step off.', 'Put Amber on Stone Steps and press X.', 'Return Jade to Echo. Walk through the gate to the exit.'],
+    ['Walk Amber onto the plate under the bridge.', 'Jump Jade onto Cloud Steps. Once Jade lands, press X and back off the left edge.', 'Walk Amber back onto the Return plate, then jump Jade onto Cloud Steps again.', 'After the gate opens, walk right to the exit.'],
+    ['Press the two switch plates together and press X. Jump Amber onto the bridge and use the passage to reach the plate behind the gate.', 'Place Jade on the Return plate in front of the gate.', 'Walk Amber to the valley floor, then back to the plate behind the gate.', 'Walk Jade through the echo gate. Join both travelers on the valley floor plate, then head to the exit.'],
   ];
 
   const solutionFrames =
@@ -377,12 +377,12 @@ if (typeof document !== 'undefined') {
 
   // Independent practice scenes teach the controls without revealing the level route.
   const introductions = [
-    ['Mirror step', 'One direction key controls two people at the same time, and Jin Yi will walk in the opposite direction of Qing Yi.', '→ Green clothes go to the right, gold clothes go to the left', 'opposite direction', 50, [18,35,44,0], [82,65,56,0], []],
-    ['Steps and stone gates', 'Pressing your foot on the pedal will raise the gate. Release the pedal and the gate falls.', 'Have one person stand on the pedal', 'pedal pressure', 40, [16,28,39,0], [56,66,85,0], ['plate','gate']],
-    ['Split key jump', 'Tsing Yi uses ↑ or W to jump, and Gold Yi uses ↓ or S. You can have two people jump separately.', '↑ Tsing Yi Dance ↓ Jin Yi Dance', 'footing platform', 67, [20,43,73,42], [28,48,82,32], ['platform']],
-    ['Switch body method', 'Press X to switch movement methods. In Mirror Step, the two people walk in opposite directions, and in Unistep, they walk in the same direction.', 'X switch body method', 'In step', 48, [16,38,68,0], [25,47,77,0], []],
-    ['double pedal', 'Some gates require two people each to hold down a pedal. The door will only open when both blocks are pressed down.', 'Have two people step on the pedals at the same time', 'Press both pieces at the same time', 49, [13,29,39,0], [73,67,58,0], ['plate','plate','gate']],
-    ['selective stone gate', 'This kind of stone gate only blocks travelers marked on the screen. The other person will not be blocked when passing by, so the original distance between the two will change.', 'Watch who the gate blocks', 'Only block Tsing Yi', 54, [23,39,47,0], [78,64,36,0], ['gate']],
+    ['Mirror step', 'Both directions move Jade and Amber at once. In Mirror Step, they walk opposite ways.', '→ moves Jade right and Amber left', 'opposite direction', 50, [18,35,44,0], [82,65,56,0], []],
+    ['Steps and stone gates', 'A traveler on the pressure plate raises the gate. Step off and the gate drops.', 'Have one person stand on the pedal', 'pedal pressure', 40, [16,28,39,0], [56,66,85,0], ['plate','gate']],
+    ['Split key jump', 'Press ↑ or W to jump with Jade. Press ↓ or S to jump with Amber.', '↑ Jade jumps · ↓ Amber jumps', 'footing platform', 67, [20,43,73,42], [28,48,82,32], ['platform']],
+    ['Switch steps', 'Press X to switch between Mirror Step and Together Step. In Together Step, Jade and Amber walk in the same direction.', 'X switches movement', 'In step', 48, [16,38,68,0], [25,47,77,0], []],
+    ['double pedal', 'Some gates open only when both pressure plates are held down.', 'Have two people step on the pedals at the same time', 'Press both pieces at the same time', 49, [13,29,39,0], [73,67,58,0], ['plate','plate','gate']],
+    ['selective stone gate', 'Some gates block just one traveler. The other can walk through and change the distance between them.', 'Watch who the gate blocks', 'Only block Jade', 54, [23,39,47,0], [78,64,36,0], ['gate']],
   ];
 
   function drawDemoFixtures(kinds, markerPosition) {
@@ -412,9 +412,9 @@ if (typeof document !== 'undefined') {
       container.append(piece);
     }
   }
-  introductions[6] = ['bridge pedal', 'After releasing the safety, step on the retracting pedal and the bridge plate will retract. Travelers standing on the bridge will fall to the lower level. Hold J to keep the Tsing Yi, and hold K to keep the Gold Yi.', 'When the bridge retracts, travelers fall to the lower level', 'bridge pedal', 62, [40,40,40,38], [52,62,68,0], ['platform','plate']];
-  introductions[7] = ['Thorn cover', 'By stepping on the connected pedal, the cover will close and travelers can walk over the thorn slot. Release the pedal and the thorn grooves are revealed again.', 'Step on the pedal and look at the cover', 'control pedal', 36, [15,28,36,0], [50,66,85,0], ['plate','thorn-cover']];
-  introductions[8] = ['One-way secret passage', 'Stand at the entrance and press E, and the traveler will come out from the other end. The companions remained where they were. You cannot return from the secret passage exit.', 'Press E after standing firm', 'Entrance', 35, [16,34,78,0], [26,26,26,0], ['passage']];
+  introductions[6] = ['bridge pedal', 'With the safety released, the retracting plate drops the bridge. Hold J to keep Jade still or K to hold Amber.', 'When the bridge retracts, travelers fall to the lower level', 'bridge pedal', 62, [40,40,40,38], [52,62,68,0], ['platform','plate']];
+  introductions[7] = ['Thorn cover', 'Hold the linked plate to cover the thorns. Step off and the cover opens.', 'Step on the pedal and look at the cover', 'control pedal', 36, [15,28,36,0], [50,66,85,0], ['plate','thorn-cover']];
+  introductions[8] = ['One-way secret passage', 'Stand at the entrance and press E. Only the traveler at the entrance moves. The passage runs one way.', 'Press E after standing firm', 'Entrance', 35, [16,34,78,0], [26,26,26,0], ['passage']];
   introductions[10] = ['sequence pedal', 'The sequence gate only records the moment when the traveler first steps on the pedal. If the order is correct, the gate will remember one more step; if you step on it wrongly, it will be reset. To record the same pedal twice, you have to leave it first and then press it again.', 'Look at the count by the gate', 'Step on first, leave, step on again', 40, [16,39,68,0], [56,61,83,0], ['plate','gate']];
   let introTimer;
   let replayTimer;
@@ -551,7 +551,7 @@ if (typeof document !== 'undefined') {
     const caption = document.querySelector('#hint-replay-caption');
     const replay = newGame(game.index);
     const frames = solutionFrames[game.index];
-    const controls = ['←', '→', '↑ Tsing Yi Jump', '↓ Jinyi jumps', 'J stay in Tsing Yi', 'K Liujinyi', 'E Enter the secret passage'];
+    const controls = ['←', '→', '↑ Jade Jump', '↓ Amber jumps', 'J holds Jade', 'K holds Amber', 'E Enter the secret passage'];
     let index = 0;
     function paint() {
       const [x, y, echoX, echoY, openGates, mode, action, bridgeVisible, coverClosed, sequenceIndex] = frames[Math.min(index, frames.length - 1)];
@@ -566,7 +566,7 @@ if (typeof document !== 'undefined') {
         (replay.level.layers ?? (replay.level.layer ? [replay.level.layer] : [])).some(([, , surface]) => player.y === surface);
       draw(performance.now(), replayContext, replay, replayCanvas, openGates, action, Boolean(bridgeVisible), Boolean(coverClosed));
       const labels = controls.filter((_, bit) => action & (1 << bit));
-      const message = replay.won ? (sealDimensions[game.index] ? 'The two of them arrived at the exit at the same time and opened the stone circle.' : 'Both of them arrived at the exit at the same time and cleared customs') : labels.join('　') || 'Stop and wait';
+      const message = replay.won ? (sealDimensions[game.index] ? 'Both travelers reached the exit. The Exit Seal opens next.' : 'Both travelers reached the exit together.') : labels.join('　') || 'Stop and wait';
       if (caption.textContent !== message) caption.textContent = message;
       index = (index + 1) % (frames.length + 20);
     }
@@ -757,10 +757,13 @@ if (typeof document !== 'undefined') {
 
   function showMenu() {
     keys.clear();
+    picker.open = false;
+    controls.open = false;
+    advanceAt = null;
     welcome.hidden = true;
     gameScreen.hidden = true;
     levelMenu.hidden = false;
-    greeting.textContent = nickname.value.trim() + ', where to start?';
+    greeting.textContent = 'Playing as ' + activePlayer;
     const index = isUnlocked(game.index) ? game.index : 0;
     menuButtons[index].closest('details').open = true;
     previewLevel(index);
@@ -797,7 +800,7 @@ if (typeof document !== 'undefined') {
     nickname.select();
   }
   document.querySelector('#back-home').onclick = showHome;
-  document.querySelector('#game-home').onclick = showHome;
+  document.querySelector('#game-home').onclick = showMenu;
   const keys = new Set();
   let game = newGame();
   let brambleNoticeUntil = 0;
@@ -835,8 +838,8 @@ if (typeof document !== 'undefined') {
     } catch {
       saved = false;
     }
-    progressStatus.textContent = 'Completed ' + cleared.size + ' / ' + levels.length + '' +
-      (saved ? '' : ' · This browser cannot be saved for next time');
+    progressStatus.textContent = `${cleared.size} of ${levels.length} levels cleared` +
+      (saved ? '' : ' · Progress is saved for this session only');
   }
 
   function isUnlocked(index) {
@@ -855,7 +858,7 @@ if (typeof document !== 'undefined') {
           button.textContent = locked ? label + ' · Locked' : label;
         }
         button.setAttribute('aria-label', locked ? label + ', you need to clear the previous level first' : label);
-        button.title = locked ? 'Customs clearance ' + index + ' Unlock after closing' : '';
+        button.title = locked ? `Clear level ${index} to unlock` : '';
       });
     }
   }
@@ -888,7 +891,8 @@ if (typeof document !== 'undefined') {
     next.disabled = true;
     playfield.hidden = false;
     picker.open = false;
-    currentLevel.textContent = levelLabel(index);
+    controls.open = false;
+    stageTitle.textContent = levelLabel(index);
     levelButtons.forEach((button, levelIndex) => {
       if (levelIndex === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -907,7 +911,8 @@ if (typeof document !== 'undefined') {
   }
 
   const picker = document.querySelector('#level-picker');
-  const currentLevel = document.querySelector('#current-level');
+  const controls = document.querySelector('.game-navigation .controls');
+  const stageTitle = document.querySelector('#stage-title');
   const levelOptions = document.querySelector('#level-options');
   const levelButtons = [];
   const menuButtons = [];
@@ -988,9 +993,9 @@ if (typeof document !== 'undefined') {
   const atlasArt = document.querySelector('#atlas-art');
   const atlasName = document.querySelector('#atlas-name');
   const chapters = [
-    { title: 'Mirror Lake into the Mountain', end: 5 },
-    { title: 'Looking for bridges and trails', end: 10 },
-    { title: 'Deep mountain stone pass', end: levels.length },
+    { title: 'Mirror Lake', end: 5 },
+    { title: 'Bridges and Passages', end: 10 },
+    { title: 'The Mountain Gates', end: levels.length },
   ];
   const chapterRows = chapters.map(({ title }) => {
     const chapter = document.createElement('details');
@@ -1006,7 +1011,7 @@ if (typeof document !== 'undefined') {
     indicator.setAttribute('aria-hidden', 'true');
     rows.append(indicator);
     chapter.append(heading, rows);
-    levelGrid.insertBefore(chapter, levelGrid.lastElementChild);
+    levelGrid.append(chapter);
     return { chapter, rows, indicator };
   });
   let previewIndex = -1;
@@ -1040,7 +1045,7 @@ if (typeof document !== 'undefined') {
     };
     if (index === game.index) option.setAttribute('aria-current', 'true');
     levelButtons.push(option);
-    levelOptions.insertBefore(option, levelOptions.lastElementChild);
+    levelOptions.append(option);
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -1054,7 +1059,9 @@ if (typeof document !== 'undefined') {
     state.className = 'atlas-state';
     button.append(number, name, state);
     button.addEventListener('focus', () => previewLevel(index));
-    button.addEventListener('pointerenter', () => previewLevel(index));
+    button.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse' && previewIndex !== index) previewLevel(index);
+    });
     button.onclick = () => {
       if (!isUnlocked(index)) return;
       levelMenu.hidden = true;
@@ -1095,16 +1102,24 @@ if (typeof document !== 'undefined') {
       addEffect('passage', player.x, player.y - 15, now, false);
     });
   }
-  window.addEventListener('pointerdown', stopCountdown, { capture: true });
+  window.addEventListener('pointerdown', event => {
+    stopCountdown();
+    if (controls.open && !controls.contains(event.target)) controls.open = false;
+  }, { capture: true });
+  controls.addEventListener('toggle', () => {
+    if (controls.open) keys.clear();
+  });
   window.addEventListener('wheel', stopCountdown, { passive: true });
   window.addEventListener('keydown', event => {
     if (!event.repeat) stopCountdown();
     if (gameScreen.hidden || settings.open || hintDialog.open || sealDialog.open) return;
-    if (event.code === 'Escape' && picker.open) {
-      picker.open = false;
-      picker.querySelector('summary').focus();
+    if (event.code === 'Escape' && (controls.open || picker.open)) {
+      const disclosure = controls.open ? controls : picker;
+      disclosure.open = false;
+      disclosure.querySelector('summary').focus();
       return;
     }
+    if (controls.open) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.code === 'Space' && ['BUTTON', 'SUMMARY'].includes(event.target?.tagName)) return;
     if (event.code === 'KeyR') {
@@ -1119,10 +1134,11 @@ if (typeof document !== 'undefined') {
   window.addEventListener('keyup', event => keys.delete(event.code));
   const touchKeys = new Map();
   const touchButtons = document.querySelectorAll('.touch-controls button');
+  const touchAxis = document.querySelector('.touch-controls [data-key="KeyX"]');
   for (const button of touchButtons) {
     const code = button.dataset.key;
     button.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || game.won || touchKeys.has(code)) return;
+      if (event.button !== 0 || game.won || controls.open || touchKeys.has(code)) return;
       event.preventDefault();
       button.setPointerCapture(event.pointerId);
       touchKeys.set(code, event.pointerId);
@@ -1203,7 +1219,7 @@ if (typeof document !== 'undefined') {
     ctx.font = 'bold 23px ' + brushFont;
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffe9a9';
-    ctx.fillText(game.axis === 'X' ? 'Mirror step' : 'In step', 49, 38, 50);
+    ctx.fillText(game.axis === 'X' ? 'Mirror Step' : 'Together Step', 49, 38, 50);
     ctx.restore();
   }
 
@@ -1555,9 +1571,9 @@ if (typeof document !== 'undefined') {
       ctx.font = 'bold 14px ' + brushFont;
       ctx.textAlign = 'center';
       const remaining = game.gateTimers.get(name) ?? 0;
-      const restriction = blocks === 0 ? ' · Block Tsing Yi' : blocks === 1 ? ' · Gold-blocking clothing' : '';
+      const restriction = blocks === 0 ? ' · Blocks Jade' : blocks === 1 ? ' · Blocks Amber' : '';
       const secured = level.interlocks?.[name] && !level.interlocks[name].release && !open && !game.armedInterlocks.has(name);
-      const title = remaining > 0 ? name + ' · ' + remaining.toFixed(1) + ' Second' : name + (secured && replayGates === null ? ' · Insurance lockout' : restriction);
+      const title = remaining > 0 ? name + ' · ' + remaining.toFixed(1) + ' Second' : name + (secured && replayGates === null ? ' · Safety engaged' : restriction);
       const count = level.sequence?.gate === name ? ' · ' + game.sequenceIndex + '/' + level.sequence.steps.length : '';
       ctx.fillText(title + count, (from + to) / 2, top - 7);
       ctx.restore();
@@ -1621,7 +1637,8 @@ if (typeof document !== 'undefined') {
       ctx.ellipse(x + 2, y, 17, grounded ? 3.5 : 2.4, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.save();
-      const staying = level.canPark && (replayGates === null ? keys.has(index === 0 ? 'KeyJ' : 'KeyK') : Boolean(action & (index === 0 ? 16 : 32)));
+      const holdKey = index === 0 ? 'KeyJ' : 'KeyK';
+      const staying = level.canPark && (replayGates === null ? keys.has(holdKey) || touchKeys.has(holdKey) : Boolean(action & (index === 0 ? 16 : 32)));
       if (staying) {
         ctx.fillStyle = '#ffebba';
         ctx.fillRect(x - 4, y - 55, 2, 6);
@@ -1636,17 +1653,19 @@ if (typeof document !== 'undefined') {
     paintEffects(ctx, now);
     axis.hidden = !level.switches;
     axis.disabled = !game.switches || game.won || !maySwitch(game);
-    axis.textContent = game.switches && !maySwitch(game) ? 'Step change has not been unlocked yet' : Number.isFinite(game.switches) ? 'Cut axis · Remaining ' + game.switches + ' Second-rate' : 'Switch movement';
+    const stepLabel = game.switches && !maySwitch(game) ? 'Switch step (locked)' : Number.isFinite(game.switches) ? `Switch step (${game.switches} left)` : 'Switch step';
+    if (axis.textContent !== stepLabel) axis.textContent = stepLabel;
+    if (touchAxis.disabled !== axis.disabled) touchAxis.disabled = axis.disabled;
 
     const hints = [
-      'Have both people arrive at the exit at the same time.',
-      'When the dotted character steps on the pedal, the solid character can pass through the door.',
-      'Press ↑/W to jump for solid lines and ↓/S for dotted lines. Jump onto the platform from the left.',
-      'The two are at different distances from the exit. Press X to toggle the reverse axis.',
-      'Press the near pedal in a solid line, or two people step on the inside pedal and outside pedal respectively to open the outer gate. The two stepped on the bridge head pedal and the pedal on the other side respectively to open the bridge gate.',
+      'Bring Jade and Amber to the exit at the same time.',
+      'Keep Amber on the pressure plate while Jade passes through the gate.',
+      'Jump each traveler onto the platform from the left. Jade and Amber jump independently.',
+      'Jade and Amber are different distances from the exit. Switch between Mirror Step and Together Step to line them up.',
+      'Open the outer gate with Jade on the near plate, or hold the inside and outside plates together. The bridge gate needs both travelers on opposite sides.',
     ];
     const hint = level.hint ?? hints[game.index];
-    const message = now < brambleNoticeUntil ? 'Encountered thorns and returned to the starting point.' : level.canPark ? hint + ' Hold J to keep the Tsing Yi, and hold K to keep the Gold Yi.' : hint;
+    const message = now < brambleNoticeUntil ? 'The thorns sent both travelers back to the start.' : hint;
     if (status.textContent !== message) status.textContent = message;
   }
 
@@ -1669,7 +1688,7 @@ if (typeof document !== 'undefined') {
 
   function renderSeal() {
     const remaining = seal.limit - turns;
-    sealStatus.textContent = 'Remaining ' + remaining + ' step' + (remaining === 0 && !sealSolved ? ' · You can reset the stone circle and try again' : '');
+    sealStatus.textContent = `${remaining} ${remaining === 1 ? 'move' : 'moves'} left` + (remaining === 0 && !sealSolved ? ' · Reset the seal to try again.' : '');
     sealHintText.textContent = '';
     [...sealBoard.children].forEach((button, cell) => {
       button.classList.remove('seal-hint-cell', 'seal-hint-neighbor');
@@ -1687,7 +1706,7 @@ if (typeof document !== 'undefined') {
     board.forEach((_, cell) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.setAttribute('aria-label', 'Level ' + (Math.floor(cell / seal.width) + 1) + ' line of work ' + (cell % seal.width + 1) + ' List');
+      button.setAttribute('aria-label', `Row ${Math.floor(cell / seal.width) + 1}, column ${cell % seal.width + 1}`);
       button.onclick = () => {
         if (turns >= seal.limit || sealSolved) return;
         turnSeal(seal, board, cell);
@@ -1706,7 +1725,7 @@ if (typeof document !== 'undefined') {
   sealHint.onclick = () => {
     renderSeal();
     if (pendingSealMoves.size > seal.limit - turns) {
-      sealHintText.textContent = 'There are not enough steps left. You can reset the stone circle and click the prompt again.';
+      sealHintText.textContent = 'There are too few moves left for this hint. Reset the seal and try again.';
       return;
     }
     const cell = pendingSealMoves.values().next().value;
@@ -1714,7 +1733,7 @@ if (typeof document !== 'undefined') {
     for (const neighbor of seal.links[cell]) {
       sealBoard.children[neighbor].classList.add(neighbor === cell ? 'seal-hint-cell' : 'seal-hint-neighbor');
     }
-    sealHintText.textContent = 'point number ' + (Math.floor(cell / seal.width) + 1) + ' line of work ' + (cell % seal.width + 1) + ' List. The gold frame is a grid with key points, and the light frame is a grid that is flipped together.';
+    sealHintText.textContent = `Select row ${Math.floor(cell / seal.width) + 1}, column ${cell % seal.width + 1}. Its neighbors are outlined, too.`;
   };
 
   document.querySelector('#seal-reset').onclick = resetSeal;
@@ -1857,7 +1876,7 @@ if (typeof document !== 'undefined') {
       return;
     }
     const held = code => keys.has(code) || touchKeys.has(code);
-    const direction = Number(held('ArrowRight')) - Number(held('ArrowLeft'));
+    const direction = controls.open ? 0 : Number(held('ArrowRight')) - Number(held('ArrowLeft'));
     const parked = held('KeyJ') ? 0 : held('KeyK') ? 1 : -1;
     if (!game.won) {
       const plates = Object.entries(game.level.plates ?? {});
