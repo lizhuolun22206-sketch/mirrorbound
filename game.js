@@ -443,7 +443,7 @@ if (typeof document !== 'undefined') {
       toggle.type = 'button';
       toggle.className = 'plate-demo-toggle';
       toggle.textContent = '▶ Demo';
-      toggle.setAttribute('aria-label', 'Demo' + title + 'Usage');
+      toggle.setAttribute('aria-label', `Demonstration: ${title}`);
       toggle.setAttribute('aria-expanded', 'false');
       const demo = document.createElement('div');
       demo.className = 'plate-mini ' + type;
@@ -470,7 +470,7 @@ if (typeof document !== 'undefined') {
       demo.append(picture, caption);
       toggle.onclick = () => {
         demo.hidden = !demo.hidden;
-        toggle.textContent = demo.hidden ? '▶ Demo' : 'close';
+        toggle.textContent = demo.hidden ? '▶ Demo' : 'Close';
         toggle.setAttribute('aria-expanded', String(!demo.hidden));
       };
       entry.append(badge, details, toggle, demo);
@@ -481,12 +481,13 @@ if (typeof document !== 'undefined') {
 
   function startLevel(index) {
     reset(index);
+    window.scrollTo(0, 0);
     const introduction = introductions[index];
     if (!introduction && !game.level.plates) {
       canvas.focus({ preventScroll: true });
       return;
     }
-    showHint(introduction ?? ['Pedal rules for this level', '', '', '', 0, [0,0,0,0], [0,0,0,0], []]);
+    showHint(introduction ?? ['Pressure plates', '', '', '', 0, [0,0,0,0], [0,0,0,0], []]);
     if (!game.level.plates) introTimer = setTimeout(() => hintDialog.close(), 8500);
   }
 
@@ -892,7 +893,8 @@ if (typeof document !== 'undefined') {
     playfield.hidden = false;
     picker.open = false;
     controls.open = false;
-    stageTitle.textContent = levelLabel(index);
+    stageIndex.textContent = `Level ${index + 1}`;
+    stageName.textContent = game.level.name;
     levelButtons.forEach((button, levelIndex) => {
       if (levelIndex === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -912,7 +914,8 @@ if (typeof document !== 'undefined') {
 
   const picker = document.querySelector('#level-picker');
   const controls = document.querySelector('.game-navigation .controls');
-  const stageTitle = document.querySelector('#stage-title');
+  const stageIndex = document.querySelector('#stage-index');
+  const stageName = document.querySelector('#stage-name');
   const levelOptions = document.querySelector('#level-options');
   const levelButtons = [];
   const menuButtons = [];
@@ -1197,18 +1200,30 @@ if (typeof document !== 'undefined') {
   sky.addColorStop(.7, '#52736a');
   sky.addColorStop(1, '#263f41');
 
-  const brushFont = '"STXingkai", "Xingkai SC", "STKaiti", "KaiTi", serif';
+  const modeFont = '22px "New Rocker", Georgia, serif';
+  document.fonts.load(modeFont).catch(() => {});
 
   function drawModePlaque(ctx, game) {
+    const mirrored = game.axis === 'X';
+    const title = mirrored ? 'MIRROR STEP' : 'TOGETHER STEP';
+    const accent = mirrored ? '#e9ce89' : '#bde8cb';
     ctx.save();
-    ctx.fillStyle = '#102832e8';
-    ctx.strokeStyle = '#adac7b';
+    ctx.font = modeFont;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const right = 56 + ctx.measureText(title).width;
+    ctx.fillStyle = '#10212dec';
+    ctx.strokeStyle = accent;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(19, 18, 92, 39, 10);
+    ctx.moveTo(23, 16);
+    ctx.lineTo(right, 16);
+    ctx.lineTo(right - 10, 55);
+    ctx.lineTo(13, 55);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#e6cc83';
+    ctx.fillStyle = accent;
     ctx.beginPath();
     ctx.moveTo(34, 29);
     ctx.lineTo(40, 36.5);
@@ -1216,10 +1231,7 @@ if (typeof document !== 'undefined') {
     ctx.lineTo(28, 36.5);
     ctx.closePath();
     ctx.fill();
-    ctx.font = 'bold 23px ' + brushFont;
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffe9a9';
-    ctx.fillText(game.axis === 'X' ? 'Mirror Step' : 'Together Step', 49, 38, 50);
+    ctx.fillText(title, 48, 36);
     ctx.restore();
   }
 
@@ -1568,7 +1580,7 @@ if (typeof document !== 'undefined') {
       ctx.fillRect(from - 4, top, to - from + 8, 1);
       ctx.fillStyle = open ? '#aee7c6' : '#ffe0a2';
       ctx.save();
-      ctx.font = 'bold 14px ' + brushFont;
+      ctx.font = '650 14px system-ui';
       ctx.textAlign = 'center';
       const remaining = game.gateTimers.get(name) ?? 0;
       const restriction = blocks === 0 ? ' · Blocks Jade' : blocks === 1 ? ' · Blocks Amber' : '';
