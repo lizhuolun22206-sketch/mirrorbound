@@ -37,3 +37,5 @@ Canvas renders the 13 platforming levels. Shared movement, collision, and puzzle
 - Menu music: Claude Debussy, *Clair de lune*, performed by Laurens Goedhart. [Recording](https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Gameplay music: Kevin MacLeod, *Laid Back Guitars*. [Recording](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100181), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - AI tools assisted with implementation, visual assets, and demo production.
+- Display type: [New Rocker](https://github.com/google/fonts/tree/main/ofl/newrocker), distributed under the [SIL Open Font License](assets/fonts/NewRocker-OFL.txt).
+- The title artwork was generated with ImageGen from a brief for sharp, fractured gold lettering.

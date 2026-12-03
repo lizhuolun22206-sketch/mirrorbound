@@ -1,11 +1,32 @@
-/* Screen chrome uses the jade, slate, and lamplight already in the game art. */
+@font-face {
+  font-family: "New Rocker";
+  src: url("assets/fonts/new-rocker-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* The carved letters and cut-corner controls share the game's stone and metal palette. */
 :root {
+  --display-type: "New Rocker", Georgia, serif;
   --stage: #12262c;
-  --stage-raised: #1b3238;
   --stage-line: #496367;
-  --hand-jade: #bde8cb;
   --hand-amber: #f1d7a0;
 }
+
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #ffe4a6;
+  font: 400 clamp(2.1rem, 7vw, 5rem) / 1 var(--display-type);
+  filter: drop-shadow(0 9px 9px #061218a0);
+}
+
+#welcome-title { margin: 0; }
+.welcome-content { width: min(100%, 730px); padding-inline: clamp(24px, 5vw, 76px); }
+#game-brand { width: clamp(132px, 19vw, 245px); margin-bottom: 1rem; }
+#game-brand .wordmark { font-size: clamp(1.1rem, 3vw, 2.35rem); }
 
 main:has(#welcome:not([hidden])) > #game-brand { display: none; }
 main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
@@ -37,6 +58,45 @@ main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
 .atlas-state { font-size: .75rem; color: #c8d6d2; }
 .atlas-header:focus-within h2, #result-title:focus-visible { outline-offset: 4px; }
 
+#menu-title, #stage-name, .atlas-chapter summary, .atlas-preview h3,
+#result h2, #settings-title, #hint-title, #hint-map-title, #seal-title {
+  font-family: var(--display-type);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+#menu-title { font-size: clamp(2.45rem, 5.5vw, 5.1rem); color: #ffe8b4; }
+.atlas-chapter summary { font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: #efddad; }
+.atlas-preview h3 {
+  font-size: clamp(2.2rem, 6.2vw, 5.8rem);
+  color: #fff2c7;
+  text-shadow: 0 4px 12px #08161c;
+}
+#level-grid .atlas-row { font: 620 .95rem / 1.35 system-ui, sans-serif; border-radius: 0; }
+.atlas-indicator {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: #71543a;
+}
+#settings-title, #hint-title, #seal-title { font-size: clamp(2.2rem, 5.8vw, 3.8rem); color: #ffdfa0; }
+#hint-map-title { font-size: clamp(1.4rem, 3vw, 1.9rem); color: #bde8cb; }
+#result h2 {
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  color: #ffe3a0;
+  text-shadow: 0 5px 16px #101c2390;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #result:not([hidden]) h2 { animation: seal-reveal .32s cubic-bezier(.22,.8,.22,1) both; }
+  @keyframes seal-reveal {
+    from { opacity: .46; transform: translateY(7px) scale(.94); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 .game-navigation {
   position: relative;
   display: grid;
@@ -47,11 +107,14 @@ main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
 }
 
 #stage-title {
+  display: grid;
+  gap: .2rem;
   margin: 0;
   color: var(--paper);
-  font: italic 500 clamp(1.45rem, 3vw, 2.4rem) / 1.1 var(--brush-type);
   overflow-wrap: anywhere;
 }
+#stage-index { font: 650 .75rem / 1.15 system-ui, sans-serif; color: #d5bd89; }
+#stage-name { color: #f6ddb3; font-size: clamp(1.8rem, 4.1vw, 3.9rem); }
 
 .game-navigation .controls, .game-navigation .controls[open] { position: relative; padding: 0; }
 .controls summary { padding-inline: .75rem; }
@@ -95,7 +158,70 @@ main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
 button:not(:disabled), summary { -webkit-tap-highlight-color: #d6eacb35; }
 button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--hand-amber); outline-offset: 3px; }
 
+/* Leave the actual hit areas rectangular so the corners don't shrink touch or keyboard targets. */
+:is(#profile-form button, .game-navigation button, .toolbar button, .menu-navigation button,
+    .result-content button, dialog button:not(#seal-board button), .touch-controls button) {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--plate-ink, #f0f5f3);
+  text-shadow: none;
+}
+
+:is(#profile-form button, .game-navigation button, .toolbar button, .menu-navigation button,
+    .result-content button, dialog button:not(#seal-board button), .touch-controls button) {
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  &::before { inset: 0; background: var(--plate-edge, #738e97); }
+  &::after {
+    inset: 2px 2px 5px;
+    background: linear-gradient(163deg, #fff2 0%, transparent 53%), var(--plate-face, #243e4b);
+    transition: filter .17s ease, inset .14s ease;
+  }
+  &:hover:not(:disabled)::after { filter: brightness(1.22); }
+  &:active:not(:disabled)::after, &[data-held]::after { inset-block: 4px 2px; filter: brightness(1.3); }
+  &:disabled { --plate-edge: #54666d; --plate-face: #28363a; --plate-ink: #c9d1d0; opacity: 1; }
+}
+
+#profile-form button[type=submit], #next:not(:disabled), #hint-close {
+  --plate-edge: #f5cd78;
+  --plate-face: #d5a84f;
+  --plate-ink: #231a11;
+  min-height: 49px;
+  font: 400 1.13rem / 1.2 var(--display-type);
+}
+#restart, #replay { --plate-edge: #c18e65; --plate-face: #593726; }
+#hint-button { --plate-edge: #a894cc; --plate-face: #4b3d64; }
+#next:disabled { --plate-ink: #c9d1d0; }
+
+:is(#profile-form button, #profile-form button[type=submit], #welcome-settings, #menu-settings, #game-settings,
+    #game-home, #restart, #replay, #hint-button, #next, #next:disabled,
+    .toolbar button, .menu-navigation button, .result-content button, dialog button:not(#seal-board button),
+    .touch-controls button, #level-options button, #level-options button:disabled):is(:enabled, :disabled) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--plate-ink, #f0f5f3);
+}
+
+#level-options button[aria-current=true] { --plate-edge: #ebcc85; --plate-face: #795d3d; }
+#seal-board button { border-radius: 3px; border: 2px solid #687c80; box-shadow: none; }
+#seal-board button[aria-pressed=true] { background: #efcb76; border-color: #ffebad; color: #372617; }
+.plate-demo-toggle { min-height: 34px; padding-inline: .65rem; }
+.game-navigation .controls, #level-picker summary { border-radius: 3px; }
+.controls summary, #level-picker summary { padding-block: .64rem; }
+#level-picker summary { background: #254d43; border-color: #83b098; box-shadow: none; }
+
 @media (any-pointer: coarse) {
+  .plate-demo-toggle { min-height: 44px; }
   .touch-controls {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -109,16 +235,19 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
     width: 100%;
     min-width: 0;
     min-height: 48px;
-    border-color: #819a96;
-    background: var(--stage-raised);
-    color: #f0f8f3;
-    font-size: .82rem;
+    --plate-edge: #88a7a9;
+    --plate-face: #263f4a;
+    --plate-ink: #eef9f6;
+    font: 400 clamp(.87rem, 2.6vw, 1.08rem) / 1.09 var(--display-type);
     line-height: 1.2;
   }
   .touch-controls .touch-direction button { font-size: 1.25rem; }
-  .touch-controls [data-traveler=jade] { color: var(--hand-jade); border-color: #81a78a; }
-  .touch-controls [data-traveler=amber] { color: var(--hand-amber); border-color: #b4a178; }
-  .touch-controls button[data-held] { background: var(--hand-amber); color: #192822; }
+  .touch-controls [data-traveler=jade] { --plate-ink: #d3f9e5; --plate-edge: #7ee0ac; --plate-face: #245e4e; }
+  .touch-controls [data-traveler=amber] { --plate-ink: #fff2cc; --plate-edge: #eab76d; --plate-face: #744928; }
+  .touch-controls [data-key=KeyE] { --plate-edge: #a3b1de; --plate-face: #384973; }
+  .touch-controls [data-key=KeyX]:enabled { --plate-edge: #c1aadd; --plate-face: #564375; }
+  .touch-controls button[data-held] { --plate-face: #eaca84; --plate-ink: #1d2826; }
+  .touch-controls button:disabled { --plate-edge: #54666d; --plate-face: #28363a; --plate-ink: #c9d1d0; }
   .touch-controls button:active:not(:disabled) { transform: none; }
 }
 
@@ -128,7 +257,6 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
   .atlas-preview { min-height: 0; aspect-ratio: 16/8; }
   .welcome-content { padding: 24px; }
   .welcome-intro { margin-top: 1rem; }
-  #game-brand .title-art { font-size: 2.25rem; }
   #game-brand { margin-bottom: .55rem; }
   .game-navigation { grid-template-columns: minmax(0, 1fr) auto auto; }
   .game-navigation .controls, .game-navigation .controls[open] { position: static; }
@@ -147,4 +275,16 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
   .game-navigation { grid-template-columns: minmax(0, 1fr) auto; }
   #stage-title { grid-column: 1 / -1; }
   .game-navigation .controls { justify-self: start; }
+}
+
+@media (max-width: 520px) {
+  .game-navigation { grid-template-columns: auto minmax(0, 1fr); }
+  #stage-title { grid-column: 1 / -1; margin-bottom: .3rem; }
+  .game-navigation .controls { justify-self: start; }
+  #game-home { justify-self: end; }
+  .atlas-preview h3 { font-size: clamp(1.85rem, 7.2vw, 3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button::after, summary::after { transition: none !important; }
 }
