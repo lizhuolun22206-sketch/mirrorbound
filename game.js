@@ -926,11 +926,11 @@ if (typeof document !== 'undefined') {
   let advanceAt = null;
   const resultArt = document.querySelector('#result-art');
   const resultIllustrations = [
-    ['victory-1.jpg', 'The two travelers met at the Shimen by Mirror Lake.'],
-    ['victory-2.jpg', 'One traveler steps on the stone slab, another passes through the illuminated door'],
-    ['victory-3.jpg', 'Two travelers jumped over the pumice stone and climbed to the high platform under the moon'],
-    ['victory-4.jpg', 'Two mountain roads intersect and two travelers meet'],
-    ['victory-5.jpg', 'The two travelers passed through the last stone door and came under the starry sky'],
+    ['assets/images/victory-1.jpg', 'The two travelers met at the Shimen by Mirror Lake.'],
+    ['assets/images/victory-2.jpg', 'One traveler steps on the stone slab, another passes through the illuminated door'],
+    ['assets/images/victory-3.jpg', 'Two travelers jumped over the pumice stone and climbed to the high platform under the moon'],
+    ['assets/images/victory-4.jpg', 'Two mountain roads intersect and two travelers meet'],
+    ['assets/images/victory-5.jpg', 'The two travelers passed through the last stone door and came under the starry sky'],
   ];
 
   const levelScenery = [
@@ -942,7 +942,7 @@ if (typeof document !== 'undefined') {
     [resultIllustrations[2][0], .00, .66, '#34275562'],
     [resultIllustrations[1][0], .11, .34, '#3b2a214a'],
     [resultIllustrations[0][0], .07, .82, '#14405738'],
-    ['play-landscape.jpg', .02, .41, '#16463b45'],
+    ['assets/images/play-landscape.jpg', .02, .41, '#16463b45'],
     [resultIllustrations[4][0], .02, .05, '#14254738'],
     [resultIllustrations[1][0], .04, .67, '#29322d48'],
     [resultIllustrations[2][0], .08, .15, '#26294362'],
@@ -1308,8 +1308,8 @@ if (typeof document !== 'undefined') {
   }
 
   const travelerSprites = [
-    { image: new Image(), source: 'jade-traveler.png', foot: .78 },
-    { image: new Image(), source: 'amber-porter.png', foot: 0.553, height: 42 },
+    { image: new Image(), source: 'assets/images/jade-traveler.png', foot: .78 },
+    { image: new Image(), source: 'assets/images/amber-porter.png', foot: 0.553, height: 42 },
   ];
   for (const sprite of travelerSprites) sprite.image.src = sprite.source;
 
