@@ -39,3 +39,4 @@ Canvas renders the 13 platforming levels. Shared movement, collision, and puzzle
 - AI tools assisted with implementation, visual assets, and demo production.
 - Display type: [New Rocker](https://github.com/google/fonts/tree/main/ofl/newrocker), distributed under the [SIL Open Font License](assets/fonts/NewRocker-OFL.txt).
 - The title artwork was generated with ImageGen from a brief for sharp, fractured gold lettering.
+- The page backgrounds were made with ImageGen as relief prints in wine, coral, and lilac, with a refracting prism above and moths among mirror fragments below.

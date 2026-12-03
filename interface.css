@@ -23,6 +23,38 @@
   filter: drop-shadow(0 9px 9px #061218a0);
 }
 
+/* Printed endpapers frame the game without entering the playable scene. */
+body {
+  position: relative;
+  isolation: isolate;
+  background: #19131c;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(15rem, 23vw, 23rem);
+  background:
+    linear-gradient(0deg, #19131c 0%, transparent 55%),
+    linear-gradient(90deg, #271823f7 0%, #271823f2 25%, #27182342 57%, #27182333 81%, #271823a0 100%),
+    linear-gradient(90deg, #19131c, #27182300 62%) min(100%, 84rem) center / min(80%, 72rem) 100% no-repeat,
+    url("assets/images/prism-endpaper.webp") right 49% / clamp(38rem, 78vw, 76rem) auto no-repeat;
+  pointer-events: none;
+}
+
+main::after {
+  content: "";
+  display: block;
+  flex: 1;
+  min-height: clamp(5.5rem, 10vw, 10rem);
+  margin-top: clamp(.75rem, 2vw, 1.5rem);
+  background:
+    radial-gradient(ellipse closest-side, #19131c00 24%, #19131c22 65%, #19131c 100%) center / min(100%, 36rem) 100% no-repeat,
+    url("assets/images/moth-endpaper.webp") center 47% / min(100%, 36rem) auto no-repeat;
+}
+
 #welcome-title { margin: 0; }
 .welcome-content { width: min(100%, 730px); padding-inline: clamp(24px, 5vw, 76px); }
 #game-brand { width: clamp(132px, 19vw, 245px); margin-bottom: 1rem; }
@@ -30,6 +62,9 @@
 
 main:has(#welcome:not([hidden])) > #game-brand { display: none; }
 main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   width: min(calc(100% - 48px), 1160px);
   padding-block: clamp(20px, 4vh, 48px);
 }
@@ -49,7 +84,7 @@ main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
 #home-music-status { max-width: 34ch; margin: .2rem 0 0; font-size: .8rem; }
 #nickname::placeholder { color: #adc2bd; opacity: 1; }
 
-#level-menu { padding: clamp(16px, 2.7vw, 36px); }
+#level-menu { padding: clamp(16px, 2.7vw, 36px); border-color: #8e657c; background: #241c28; }
 .atlas-layout { grid-template-columns: minmax(250px, .92fr) minmax(0, 1.75fr); }
 .atlas-preview { min-height: clamp(320px, 36vw, 440px); }
 .atlas-preview h3 { padding: clamp(16px, 2.7vw, 30px); }
@@ -114,7 +149,7 @@ main:has(#game-screen:not([hidden])), main:has(#level-menu:not([hidden])) {
   overflow-wrap: anywhere;
 }
 #stage-index { font: 650 .75rem / 1.15 system-ui, sans-serif; color: #d5bd89; }
-#stage-name { color: #f6ddb3; font-size: clamp(1.8rem, 4.1vw, 3.9rem); }
+#stage-name { color: #f6ddb3; font-size: clamp(1.8rem, 4.1vw, 3.9rem); text-shadow: 0 2px 12px #201221; }
 
 .game-navigation .controls, .game-navigation .controls[open] { position: relative; padding: 0; }
 .controls summary { padding-inline: .75rem; }
@@ -278,6 +313,14 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
 }
 
 @media (max-width: 520px) {
+  body::before {
+    background-image:
+      linear-gradient(0deg, #19131c 0%, transparent 55%),
+      linear-gradient(90deg, #271823fa 0%, #271823de 26%, #27182369 67%, #27182350 100%),
+      url("assets/images/prism-endpaper.webp");
+    background-position: center, center, 57% 50%;
+    background-size: auto, auto, 38rem auto;
+  }
   .game-navigation { grid-template-columns: auto minmax(0, 1fr); }
   #stage-title { grid-column: 1 / -1; margin-bottom: .3rem; }
   .game-navigation .controls { justify-self: start; }
@@ -287,4 +330,8 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
 
 @media (prefers-reduced-motion: reduce) {
   button::after, summary::after { transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  body::before, main::after { display: none; }
 }
