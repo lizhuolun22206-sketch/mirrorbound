@@ -4,7 +4,19 @@ Mirrorbound is a single-player puzzle platformer built around two travelers who 
 
 ## Play
 
-Open [the English game](https://lizhuolun22206-sketch.github.io/mirrorbound/) in your browser, or download the source bundle and serve this folder with a local static web server. No build step or account is required. Progress and audio settings are saved in the browser.
+[Play in your browser](https://lizhuolun22206-sketch.github.io/mirrorbound/) · [Watch the gameplay demo](https://lizhuolun22206-sketch.github.io/mirrorbound/demo.mp4) · [Download the source bundle](mirrorbound-source.zip)
+
+Progress and audio settings are saved in the browser. Use the keyboard or the on-screen touch controls.
+
+## Run locally
+
+Clone the repository or extract the source bundle. Serve the project folder with any static server, for example:
+
+```sh
+python -m http.server --bind 127.0.0.1 8000
+```
+
+Open `http://127.0.0.1:8000/`. The game runs directly in the browser.
 
 ## Mechanics
 
@@ -14,16 +26,14 @@ Open [the English game](https://lizhuolun22206-sketch.github.io/mirrorbound/) in
 
 ## Implementation
 
-The project uses HTML, CSS, and JavaScript. Canvas renders the platforming levels. The code models each stage as data, with shared movement, collision, gate, and puzzle rules. It also includes nickname-based local saves, an illustrated level selector, and per-level hints.
+Canvas renders the 13 platforming levels. Shared movement, collision, and puzzle rules interpret each level’s data.
+
+- [`index.html`](index.html) and [`interface.css`](interface.css) contain the screens and controls.
+- [`game.js`](game.js) contains the game rules, rendering, and saved progress.
+- [`assets/images/`](assets/images/) contains character art and scenery. [`assets/fonts/`](assets/fonts/) contains the display fonts and their license files.
 
 ## Credits
 
 - Menu music: Claude Debussy, *Clair de lune*, performed by Laurens Goedhart. [Recording](https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Gameplay music: Kevin MacLeod, *Laid Back Guitars*. [Recording](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100181), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - AI tools assisted with implementation, visual assets, and demo production.
-
-## Demo and downloads
-
-- [Watch the English gameplay demo](https://lizhuolun22206-sketch.github.io/mirrorbound/demo.mp4)
-- [Download the English source bundle](mirrorbound-source.zip)
-
